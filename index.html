@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPHA SWEEP V2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#101a2c;border-bottom:1px solid #1d3150}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#3294ff}
+.logo span{color:white}
+header p{color:#8195b5;font-size:12px}
+main{padding:18px;max-width:1100px;margin:auto}
+.status{background:#111d30;padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dot{color:#ffbd45}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.panel{background:#111d30;border:1px solid #1d3150;padding:17px;border-radius:12px}
+.small{color:#8da1bf;font-size:12px}
+.value{font-size:24px;font-weight:bold;margin-top:9px}
+h3{font-size:15px;margin-top:0}
+button{border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.start{background:#1678ed;color:white}
+.stop{background:#29364c;color:white}
+.buttons{display:flex;gap:10px;margin:15px 0}
+.strategy{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24344d;padding:15px 0;gap:10px}
+.strategy:last-child{border:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:#258aff}
+input[type=number]{background:#080d18;color:white;border:1px solid #344969;border-radius:7px;padding:10px;width:85px}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:12px 5px;border-bottom:1px solid #26344a}
+footer{text-align:center;color:#647895;padding:25px;font-size:12px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.status{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ALPHA <span>SWEEP</span> V2</div>
+<p>SMART FOREX AUTOMATION TERMINAL</p>
+</header>
+<main>
+<div class="status">
+<div>
+<strong>BOT STATUS</strong>
+<p class="small" id="status">● OFFLINE — NOT CONNECTED TO MT5</p>
+</div>
+<span class="dot">● DEMO MODE</span>
+</div>
+
+<div class="buttons">
+<button class="start" onclick="startBot()">START BOT</button>
+<button class="stop" onclick="stopBot()">STOP BOT</button>
+</div>
+
+<div class="grid">
+<div class="panel">
+<div class="small">ACCOUNT BALANCE</div>
+<div class="value" id="balance">$10,000.00</div>
+</div>
+<div class="panel">
+<div class="small">EQUITY</div>
+<div class="value" id="equity">$10,000.00</div>
+</div>
+<div class="panel">
+<div class="small">OPEN TRADES</div>
+<div class="value" id="trades">0 / 5</div>
+</div>
+<div class="panel">
+<div class="small">DAILY P/L</div>
+<div class="value" id="pnl">$0.00</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>STRATEGY ENGINE</h3>
+<div class="strategy">
+<div><strong>Liquidity Sweep & Reversal</strong><div class="small">Stop-hunt and rejection</div></div>
+<input type="checkbox" checked>
+</div>
+<div class="strategy">
+<div><strong>Session Opening Range Breakout</strong><div class="small">London and New York sessions</div></div>
+<input type="checkbox" checked>
+</div>
+<div class="strategy">
+<div><strong>EMA Trend + ATR Trailing</strong><div class="small">H1/H4 trend and M15 entries</div></div>
+<input type="checkbox" checked>
+</div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h3>RISK MANAGEMENT</h3>
+<div class="setting"><span>Risk per trade (%)</span><input id="risk" type="number" value="1" min="0.1" max="1" step="0.1"></div>
+<div class="setting"><span>Maximum open trades</span><input id="maxTrades" type="number" value="5" min="1" max="5"></div>
+<div class="setting"><span>Daily loss limit (%)</span><input id="dailyLimit" type="number" value="2" min="0.1" max="2" step="0.1"></div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h3>MT5 CONNECTION</h3>
+<p class="small">Trading account connection is not configured.</p>
+<div class="setting"><span>Connection</span><strong style="color:#ffbd45">Not connected</strong></div>
+<div class="setting"><span>Trading mode</span><strong>Demo only</strong></div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h3>OPEN POSITIONS</h3>
+<p class="small">No open positions.</p>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<h3>TRADE HISTORY</h3>
+<p class="small">No completed trades yet.</p>
+</div>
+</main>
+<footer>ALPHA SWEEP V2 · AUTOMATED TRADING DASHBOARD</footer>
+
+<script>
+let running = false;
+function startBot(){
+  if(running)return;
+  running = true;
+  document.getElementById("status").textContent =
+  "● DASHBOARD ACTIVE — MT5 CONNECTION REQUIRED";
+}
+function stopBot(){
+  running = false;
+  document.getElementById("status").textContent =
+  "● STOPPED — NO LIVE EXECUTION";
+}
+</script>
+</body>
+</html>
