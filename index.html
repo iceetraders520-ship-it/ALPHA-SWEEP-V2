@@ -129,5 +129,62 @@ function stopBot(){
   "● STOPPED — NO LIVE EXECUTION";
 }
 </script>
+  
+<div class="panel" style="margin-top:15px">
+<h3>MT5 ACCOUNT CONNECTION</h3>
+
+<div class="setting">
+<span>Broker</span>
+<strong>IFX Brokers</strong>
+</div>
+
+<div class="setting">
+<span>Server</span>
+<strong>IFXBrokers-Real</strong>
+</div>
+
+<div class="setting">
+<span>Account type</span>
+<strong>DEMO</strong>
+</div>
+
+<div class="setting">
+<span>Account number</span>
+<input type="number" id="mt5Account" placeholder="Account ID">
+</div>
+
+<div class="setting">
+<span>Password</span>
+<input type="password" id="mt5Password" placeholder="MT5 password">
+</div>
+
+<button class="start" onclick="connectMT5()">CONNECT MT5</button>
+<button class="stop" onclick="disconnectMT5()">DISCONNECT</button>
+
+<p class="small" id="mt5Status">Not connected to trading backend.</p>
+</div>
+
+<script>
+function connectMT5(){
+ const account=document.getElementById("mt5Account").value;
+ const password=document.getElementById("mt5Password").value;
+
+ if(!account || !password){
+  alert("Enter your MT5 account details.");
+  return;
+ }
+
+ document.getElementById("mt5Status").textContent =
+ "Credentials entered. Trading backend not yet configured.";
+}
+
+function disconnectMT5(){
+ document.getElementById("mt5Password").value="";
+ document.getElementById("mt5Status").textContent =
+ "Disconnected.";
+}
+</script>
+</body>
+
 </body>
 </html>
